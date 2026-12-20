@@ -1,0 +1,166 @@
+[
+  {
+    "file": "willows-spring.jpg",
+    "caption": "willows over spring water",
+    "date": "",
+    "place": "",
+    "alt": "Looking down on a clear blue-green river lined with weeping willows",
+    "feature": []
+  },
+  {
+    "file": "sea-rocks.jpg",
+    "caption": "before the storm",
+    "date": "",
+    "place": "",
+    "alt": "A person in black standing on dark coastal rocks under heavy grey clouds, waves foaming below",
+    "feature": []
+  },
+  {
+    "file": "geese-sunset.jpg",
+    "caption": "geese, golden hour",
+    "date": "",
+    "place": "",
+    "alt": "Geese swimming across a still lake that reflects a cloudy orange sunset",
+    "feature": []
+  },
+  {
+    "file": "cat.jpg",
+    "caption": "neptune (my friend's cat)",
+    "date": "",
+    "place": "",
+    "alt": "Neptune, a friend's grey and white cat, sitting upright on a couch arm, backlit by a window",
+    "feature": [
+      "projects"
+    ]
+  },
+  {
+    "file": "ridge-clouds.jpg",
+    "caption": "ridgeline under clouds",
+    "date": "",
+    "place": "",
+    "alt": "A rocky mountain edge above forested valleys, with storm clouds overhead",
+    "feature": []
+  },
+  {
+    "file": "stone-arch.jpg",
+    "caption": "a stone arch after the rain",
+    "date": "",
+    "place": "",
+    "alt": "A towering natural stone arch over a wet path through green trees",
+    "feature": [],
+    "edit": {
+      "contrast": 0.06,
+      "shadows": 0.15
+    }
+  },
+  {
+    "file": "spicy-noodles.jpg",
+    "caption": "chili oil, extra scallions",
+    "date": "",
+    "place": "",
+    "alt": "A bowl of noodle soup in bright red chili broth topped with braised meat and scallions",
+    "feature": []
+  },
+  {
+    "file": "tteokbokki.jpg",
+    "caption": "tteokbokki",
+    "date": "",
+    "place": "",
+    "alt": "A plate of tteokbokki rice cakes, fish cakes and glass noodles in red sauce",
+    "feature": []
+  },
+  {
+    "file": "apple-pie.jpg",
+    "caption": "lattice apple pie",
+    "date": "",
+    "place": "",
+    "alt": "A golden lattice-top apple pie in a glass dish on a wooden table",
+    "feature": []
+  },
+  {
+    "file": "beach-bonfire.jpg",
+    "caption": "bonfire at sundown",
+    "date": "",
+    "place": "",
+    "alt": "Silhouetted people on a beach at sunset, one taking a selfie, a small bonfire on the sand",
+    "feature": [
+      "connect"
+    ]
+  },
+  {
+    "file": "concert-yellow.jpg",
+    "caption": "daesung, my goat",
+    "date": "",
+    "place": "BIGBANG concert",
+    "alt": "BIGBANG's Daesung in a yellow jacket on stage with dancers, shown singing on a giant screen behind",
+    "feature": []
+  },
+  {
+    "file": "concert-screens.jpg",
+    "caption": "BIGBANG on three screens",
+    "date": "",
+    "place": "BIGBANG concert",
+    "alt": "BIGBANG members on three black-and-white concert screens above a dark stage",
+    "feature": []
+  },
+  {
+    "file": "garden-pond.jpg",
+    "caption": "yin-yang pond",
+    "date": "",
+    "place": "",
+    "alt": "A traditional garden seen from above, with a yin-yang shaped pond, grey-tiled covered walkways and a lake",
+    "feature": []
+  },
+  {
+    "file": "lake-reflection.jpg",
+    "caption": "mirror lake",
+    "date": "",
+    "place": "",
+    "alt": "A wooded shoreline and white clouds reflected in perfectly still water",
+    "feature": []
+  },
+  {
+    "file": "summit-rock.jpg",
+    "caption": "the view from the top",
+    "date": "",
+    "place": "",
+    "alt": "Granite rock and shrubs at a summit, looking out over green forested hills",
+    "feature": [],
+    "edit": {
+      "contrast": 0.04
+    }
+  },
+  {
+    "file": "campus-dusk.jpg",
+    "caption": "blue hour on campus",
+    "date": "",
+    "place": "",
+    "alt": "Brick residence buildings and a lit lawn under a deep blue evening sky",
+    "feature": [
+      "experience"
+    ]
+  },
+  {
+    "file": "snow-night.jpg",
+    "caption": "first snow",
+    "date": "",
+    "place": "",
+    "alt": "Snow falling at night over a front walkway lined with planters",
+    "feature": [],
+    "edit": {
+      "exposure": 0.12
+    }
+  },
+  {
+    "file": "blue-hour-lake.jpg",
+    "caption": "last light",
+    "date": "",
+    "place": "",
+    "alt": "A calm lake between bare winter trees at dusk",
+    "feature": [],
+    "edit": {
+      "exposure": 0.2,
+      "shadows": 0.2
+    }
+  }
+]

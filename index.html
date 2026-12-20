@@ -5,13 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>alex chen · cs, linguistics & applied math @ umd</title>
   <meta name="description" content="Alex Chen's little portfolio: machine learning, research, hackathons, apps, and cat memes." />
+  <meta name="theme-color" content="#f2eee3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Caveat:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <!-- apply the saved lamp setting before the first paint, so dark mode doesn't flash -->
+  <script>try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
 </head>
 <body>
   <a class="skip" href="#main">skip to content</a>
+
+  <!-- graph paper that bends around the cursor (grid.js). purely decorative, sits behind everything -->
+  <canvas class="grid-bg" id="grid" aria-hidden="true"></canvas>
+
+  <!-- running header, like the top of a notebook page -->
+  <header class="runhead" aria-hidden="true">
+    <span class="runhead-name">a. chen <i>/ notebook</i></span>
+    <span class="runhead-page" id="runhead-page">p. 01 · projects</span>
+  </header>
 
   <main id="main">
     <!-- ============ PROJECTS ============ -->
@@ -40,6 +52,7 @@
 
       <p class="canvas-hint"><span id="drag-hint">drag to look around · drag projects to move them · click to open</span>
         <span class="hint-actions"><button type="button" class="linkish" id="recenter">re-center</button> · <button type="button" class="linkish" id="tidy">tidy up</button></span></p>
+      <span class="coords" id="coords" aria-hidden="true"></span>
     </section>
 
     <!-- ============ EXPERIENCE ============ -->
@@ -55,12 +68,15 @@
         </header>
 
         <div class="block">
-          <h2>Experience</h2>
+          <h2><span class="sec-n" aria-hidden="true">§1</span>Experience</h2>
           <ul class="rows" id="exp-rows"></ul>
         </div>
 
         <div class="block">
-          <h2>Education</h2>
+          <div class="block-side">
+            <h2><span class="sec-n" aria-hidden="true">§2</span>Education</h2>
+            <div class="photo-slot" data-photo-slot="experience"></div>
+          </div>
           <ul class="rows">
             <li class="row">
               <span class="logo"><img src="assets/logos/umd.png" alt="" width="38" height="38" /></span>
@@ -74,7 +90,7 @@
         </div>
 
         <div class="block">
-          <h2>Papers &amp; talks</h2>
+          <h2><span class="sec-n" aria-hidden="true">§3</span>Papers &amp; talks</h2>
           <ul class="rows plain">
             <li class="row">
               <div class="row-main">
@@ -94,7 +110,7 @@
         </div>
 
         <div class="block">
-          <h2>Awards</h2>
+          <h2><span class="sec-n" aria-hidden="true">§4</span>Awards</h2>
           <ul class="rows plain">
             <li class="row"><div class="row-main"><span class="row-title">USA Computing Olympiad</span><span class="row-sub">Gold</span></div><span class="row-date">2026</span></li>
             <li class="row"><div class="row-main"><span class="row-title">U.S. National Chemistry Olympiad (USNCO)</span><span class="row-sub">Nationals</span></div><span class="row-date">2025</span></li>
@@ -105,32 +121,69 @@
       </div>
     </section>
 
+    <!-- ============ PHOTOGRAPHY (a scrapbook canvas) ============ -->
+    <!-- photos come from photos.json → tools/build_photos.py → photos.data.js -->
+    <section class="page page-canvas" data-page="photography" aria-labelledby="t-photo" hidden>
+      <h1 class="sr-only" id="t-photo">photography</h1>
+      <div class="canvas" id="book" tabindex="0" aria-label="photo scrapbook. drag or use arrow keys to look around">
+        <div class="world" id="book-world">
+          <div class="book-title" id="book-title" aria-hidden="true">
+            <span class="kicker" id="plate-count"></span>
+            <span class="bt-title">photography</span>
+            <span class="bt-sub">things I saw and wanted to keep</span>
+          </div>
+        </div>
+      </div>
+      <p class="canvas-hint"><span class="book-hint">drag to look around · drag photos to move them · click to look closer</span>
+        <span class="hint-actions"><button type="button" class="linkish" id="book-recenter">re-center</button> · <button type="button" class="linkish" id="book-tidy">tidy up</button></span></p>
+    </section>
+
+    <!-- ============ TRADING (wip) ============ -->
+    <section class="page page-wip" data-page="trading" aria-labelledby="t-trading" hidden>
+      <div class="tapes" aria-hidden="true"></div>
+      <div class="wip-copy">
+        <h1 id="t-trading"><span class="wip-big">WIP</span><span class="wip-name">trading</span></h1>
+        <p class="wip-line">An interactive dashboard for my quantitative trading algorithm is under construction.</p>
+        <p class="page-actions"><button type="button" class="btn ghost" data-open-project="ai-trader">read about the model</button></p>
+      </div>
+    </section>
+
+    <!-- ============ CATMEME MIRROR (wip) ============ -->
+    <section class="page page-wip" data-page="mirror" aria-labelledby="t-mirror" hidden>
+      <div class="tapes" aria-hidden="true"></div>
+      <div class="wip-copy">
+        <h1 id="t-mirror"><span class="wip-big">WIP</span><span class="wip-name">catmeme mirror</span></h1>
+        <p class="wip-line">Soon: make a face at your webcam, right here in the browser, and a cat meme reacts back.</p>
+        <p class="page-actions"><a class="btn ghost" href="https://www.youtube.com/watch?v=2jbFuosY0do" target="_blank" rel="noopener">watch the demo ↗</a></p>
+      </div>
+    </section>
+
     <!-- ============ CONNECT ============ -->
     <section class="page" data-page="connect" aria-labelledby="t-play" hidden>
       <header class="play-head">
         <h1 id="t-play">say hi!</h1>
         <p>drag the notes around (arrow keys work too). <button type="button" class="linkish" id="shuffle">shuffle</button></p>
       </header>
-      <div class="board" id="board">
-        <div class="sticky" style="--x:6%;--y:8%;--r:-4deg;--note:var(--warm)" tabindex="0">
+      <div class="board cork" id="board">
+        <div class="sticky" style="--x:6%;--y:8%;--r:-4deg;--note:var(--n-yellow)" tabindex="0">
           <span class="tape" aria-hidden="true"></span>
           <h2>email me</h2>
           <a href="mailto:alchen2626@gmail.com">alchen2626@gmail.com</a>
           <p class="small">fastest way to reach me</p>
         </div>
-        <div class="sticky" style="--x:38%;--y:4%;--r:3deg;--note:var(--sand)" tabindex="0">
+        <div class="sticky" style="--x:38%;--y:4%;--r:3deg;--note:var(--n-blue)" tabindex="0">
           <span class="tape" aria-hidden="true"></span>
           <h2>linkedin</h2>
           <a href="https://www.linkedin.com/in/alex-chen-dongyu/" target="_blank" rel="noopener">in/alex-chen-dongyu</a>
           <p class="small">professional mode</p>
         </div>
-        <div class="sticky" style="--x:68%;--y:10%;--r:-2deg;--note:var(--peach)" tabindex="0">
+        <div class="sticky" style="--x:68%;--y:10%;--r:-2deg;--note:var(--n-pink)" tabindex="0">
           <span class="tape" aria-hidden="true"></span>
           <h2>github</h2>
           <a href="https://github.com/awxsomes" target="_blank" rel="noopener">@awxsomes</a>
           <p class="small">where the code lives</p>
         </div>
-        <div class="sticky" style="--x:46%;--y:50%;--r:-3deg;--note:var(--warm)" tabindex="0">
+        <div class="sticky" style="--x:46%;--y:50%;--r:-3deg;--note:var(--n-yellow)" tabindex="0">
           <span class="tape" aria-hidden="true"></span>
           <h2>currently</h2>
           <ul>
@@ -139,7 +192,7 @@
             <li>paper trading an AI (it hasn't bankrupted me yet)</li>
           </ul>
         </div>
-        <div class="sticky" style="--x:74%;--y:54%;--r:4deg;--note:var(--sand)" tabindex="0">
+        <div class="sticky" style="--x:74%;--y:54%;--r:4deg;--note:var(--n-green)" tabindex="0">
           <span class="tape" aria-hidden="true"></span>
           <h2>psst</h2>
           <p class="small" style="margin-top:0">there's a secret tab. it's mostly cat memes.</p>
@@ -159,7 +212,7 @@
     </section>
   </main>
 
-  <!-- project / meme overlay (not <dialog>, so the custom cursor + sparkles stay on top) -->
+  <!-- project / meme / photo overlay -->
   <div class="overlay" id="overlay" hidden>
     <div class="overlay-backdrop" data-close></div>
     <div class="overlay-panel" role="dialog" aria-modal="true" aria-labelledby="overlay-title" tabindex="-1">
@@ -168,18 +221,27 @@
     </div>
   </div>
 
-  <!-- folder tabs -->
+  <!-- pull the chain to turn the lights off (dark mode) -->
+  <button type="button" class="lamp" id="lamp" aria-label="lamp chain: switch to dark mode" aria-pressed="false">
+    <span class="lamp-chain" aria-hidden="true"></span><span class="lamp-knob" aria-hidden="true"></span>
+  </button>
+
+  <!-- notebook index tabs -->
   <nav class="tabs" aria-label="pages">
-    <a class="tab" href="#/projects" data-tab="projects">projects</a>
-    <a class="tab" href="#/experience" data-tab="experience">experience</a>
-    <a class="tab" href="#/connect" data-tab="connect">connect</a>
-    <a class="tab tab-secret" href="#/secret" data-tab="secret">secret</a>
+    <div class="tabs-track" id="tabs-track">
+      <a class="tab" href="#/projects" data-tab="projects" style="--tc:var(--t-blue)"><span class="tab-n" aria-hidden="true">01</span>projects</a>
+      <a class="tab" href="#/experience" data-tab="experience" style="--tc:var(--t-sage)"><span class="tab-n" aria-hidden="true">02</span>experience</a>
+      <a class="tab" href="#/photography" data-tab="photography" style="--tc:var(--t-ochre)"><span class="tab-n" aria-hidden="true">03</span>photography</a>
+      <a class="tab" href="#/trading" data-tab="trading" style="--tc:var(--t-lav)"><span class="tab-n" aria-hidden="true">04</span>trading<span class="tab-wip">wip</span></a>
+      <a class="tab" href="#/mirror" data-tab="mirror" style="--tc:var(--t-rose)"><span class="tab-n" aria-hidden="true">05</span>catmeme mirror<span class="tab-wip">wip</span></a>
+      <a class="tab" href="#/connect" data-tab="connect" style="--tc:var(--t-yellow)"><span class="tab-n" aria-hidden="true">06</span>connect</a>
+      <a class="tab tab-secret" href="#/secret" data-tab="secret" style="--tc:var(--t-grey)"><span class="tab-n" aria-hidden="true">07</span>secret</a>
+    </div>
     <div class="tabs-shelf" aria-hidden="true"></div>
   </nav>
 
-  <div class="fx" id="fx" aria-hidden="true"></div>
-  <div class="cursor" id="cursor" aria-hidden="true"></div>
-
+  <script src="grid.js"></script>
+  <script src="photos.data.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
