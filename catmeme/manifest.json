@@ -1,0 +1,28 @@
+{
+ "generatedBy": "CatMeme Mirror build_web.py",
+ "mediapipe": "0.10.35",
+ "model": {
+  "recipe": "mlp",
+  "webcam_rows": 4672,
+  "hagrid_rows": 698,
+  "hagrid_features_sha256": "b37e2e14eb76089d6926e2d9cff5e706ea503bf77b0e80094c429b0d2d583d1e",
+  "attribution": "Trained partly on features from HaGRIDv2 (Nuzhdin et al., arXiv:2412.01508), under a variant of CC BY-SA 4.0."
+ },
+ "files": {
+  ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+  "catmeme.js": "83921ec78fda3ba7e8c9d4424c87ff0fd56765a9dabaaecf782ef2bd72e33446",
+  "cats/default.webp": "c72a739322c0a7799fa5066bbe4b191e49cd7e9c1b0aab268251e81840b1b96a",
+  "cats/scuba.webp": "81f0a6d38c01426afc199b16c5c9279fa37219acf8358acb5a3018c1d264a2e2",
+  "cats/shocked.webp": "32ca826cd6473657b1004071f0bbbd069da7089a491ab2807d0b1b017f54f038",
+  "cats/smile.webp": "da73f8a35ac34cad6233245fad9730d8f4b60c000891e0f9be6807d883ff6216",
+  "cats/thumbsup.webp": "e904ba94146bb5510e785dfe77b8e222305e2ca0166973b9fb0f0bdaf798d9ba",
+  "cats/tongue.webp": "148cb77b74e15450668b1ec08c68f6c7d524660f3e934c819214780bfee5e3df",
+  "face_landmarker.task": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+  "hand_landmarker.task": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+  "mediapipe/vision_bundle.mjs": "55d7ab624fbb70dcc5adc4ae6d7ea9cfcb569139d3dbfbf2b1deafcb966bc0fe",
+  "mediapipe/vision_wasm_internal.js": "e7fd9858e8e8f221d9b96eddc11f8e077f263e0b7bbd79d3cbe882b134274f8c",
+  "mediapipe/vision_wasm_internal.wasm": "6a5c64584c2ab61c763b6e204afbdbc7ce1caf7f5216187322bca8df94f646bc",
+  "model.json": "6130bb6a7768fef00699818298ac30dacf5824c486d032ede02cc60684fce15d",
+  "NOTICE.txt": "1f69dfa794c751a6fc5c9e878c7e8ed464706935112ab215bc3c961d02aea20f"
+ }
+}
