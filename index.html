@@ -148,13 +148,44 @@
       </div>
     </section>
 
-    <!-- ============ CATMEME MIRROR (wip) ============ -->
-    <section class="page page-wip" data-page="mirror" aria-labelledby="t-mirror" hidden>
-      <div class="tapes" aria-hidden="true"></div>
-      <div class="wip-copy">
-        <h1 id="t-mirror"><span class="wip-big">WIP</span><span class="wip-name">catmeme mirror</span></h1>
-        <p class="wip-line">Soon: make a face at your webcam, right here in the browser, and a cat meme reacts back.</p>
-        <p class="page-actions"><a class="btn ghost" href="https://www.youtube.com/watch?v=2jbFuosY0do" target="_blank" rel="noopener">watch the demo ↗</a></p>
+    <!-- ============ CATMEME MIRROR ============ -->
+    <!-- mirror.js runs this page. catmeme/ is generated, see catmeme/NOTICE.txt -->
+    <section class="page" data-page="mirror" aria-labelledby="t-mirror" hidden>
+      <header class="play-head">
+        <h1 id="t-mirror">catmeme mirror</h1>
+        <p>make a face at your webcam and a cat makes it back.</p>
+      </header>
+      <div class="mirror" data-state="idle">
+        <figure class="mprint" style="--r:-1.6deg">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="mprint-pic">
+            <canvas id="mirror-you" width="640" height="480" role="img" aria-label="your camera, mirrored"></canvas>
+            <span class="mirror-empty" aria-hidden="true">you go here</span>
+          </div>
+          <figcaption>you</figcaption>
+        </figure>
+        <figure class="mprint" style="--r:1.4deg">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="mprint-pic"><img id="mirror-cat" data-cat="default" src="catmeme/cats/default.webp" alt="a white cat, unimpressed" loading="lazy" /></div>
+          <figcaption id="mirror-caption">waiting…</figcaption>
+        </figure>
+
+        <div class="mirror-controls">
+          <button type="button" class="btn" id="mirror-toggle">turn on the camera</button>
+          <p class="mirror-status" id="mirror-status" role="status">nothing you do here leaves your browser. about 23 MB to load, the first time.</p>
+        </div>
+
+        <ul class="mirror-faces" aria-label="faces it knows">
+          <li data-face="smile" data-name="smile"><b>smile</b><span>closed mouth works too</span></li>
+          <li data-face="shocked" data-name="shocked"><b>shocked</b><span>mouth wide open</span></li>
+          <li data-face="tongue" data-name="tongue out"><b>tongue out</b><span>all the way</span></li>
+          <li data-face="thumbsup" data-name="thumbs up"><b>thumbs up</b><span>keep your face in frame</span></li>
+          <li data-face="scuba" data-name="scuba"><b>scuba</b><span>pinch your nose</span></li>
+        </ul>
+
+        <p class="mirror-fine">The model runs inside this tab. Your video is never uploaded or saved, and the camera turns off when you leave the page. It learned these faces from me, so it may misread yours.</p>
+        <p class="page-actions"><button type="button" class="btn ghost" data-open-project="cat-detector">read about the model</button>
+          <a class="btn ghost" href="https://www.youtube.com/watch?v=2jbFuosY0do" target="_blank" rel="noopener">watch me do it ↗</a></p>
       </div>
     </section>
 
@@ -233,7 +264,7 @@
       <a class="tab" href="#/experience" data-tab="experience" style="--tc:var(--t-sage)"><span class="tab-n" aria-hidden="true">02</span>experience</a>
       <a class="tab" href="#/photography" data-tab="photography" style="--tc:var(--t-ochre)"><span class="tab-n" aria-hidden="true">03</span>photography</a>
       <a class="tab" href="#/trading" data-tab="trading" style="--tc:var(--t-lav)"><span class="tab-n" aria-hidden="true">04</span>trading<span class="tab-wip">wip</span></a>
-      <a class="tab" href="#/mirror" data-tab="mirror" style="--tc:var(--t-rose)"><span class="tab-n" aria-hidden="true">05</span>catmeme mirror<span class="tab-wip">wip</span></a>
+      <a class="tab" href="#/mirror" data-tab="mirror" style="--tc:var(--t-rose)"><span class="tab-n" aria-hidden="true">05</span>catmeme mirror</a>
       <a class="tab" href="#/connect" data-tab="connect" style="--tc:var(--t-yellow)"><span class="tab-n" aria-hidden="true">06</span>connect</a>
       <a class="tab tab-secret" href="#/secret" data-tab="secret" style="--tc:var(--t-grey)"><span class="tab-n" aria-hidden="true">07</span>secret</a>
     </div>
@@ -243,5 +274,6 @@
   <script src="grid.js"></script>
   <script src="photos.data.js"></script>
   <script src="main.js"></script>
+  <script src="mirror.js"></script>
 </body>
 </html>

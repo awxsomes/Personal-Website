@@ -980,7 +980,7 @@ lamp.addEventListener("animationend", () => lamp.classList.remove("swing"));
 /* ---------------- routing ---------------- */
 const PAGES = ["projects", "experience", "photography", "trading", "mirror", "connect", "secret"];
 const PAGE_NAMES = { mirror: "catmeme mirror" };
-const FIXED_PAGES = ["projects", "photography", "trading", "mirror"]; /* full-screen, no page scroll */
+const FIXED_PAGES = ["projects", "photography", "trading"]; /* full-screen, no page scroll */
 
 function route() {
   const name = location.hash.replace(/^#\/?/, "") || "projects";
