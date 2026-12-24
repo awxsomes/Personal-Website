@@ -40,7 +40,7 @@ const PROJECTS = [
     when: "Personal project · Jul 2026 – present",
     blurb: "Make a face at your webcam and the matching cat meme pops up. Extremely important research.",
     bullets: [
-      "0.91 validation macro-accuracy on six expression + gesture classes (4,789 frames, 34 sessions)",
+      "0.94 accuracy and 0.93 macro-F1 over six expression + gesture classes, on held-out recordings of me (10 repeated splits, 4,672 frames)",
       "PyTorch MLP on 117 features from MediaPipe face blendshapes and hand landmarks",
       "Sliding-window voting and a minimum-hold gate keep the live predictions from flickering",
     ],
