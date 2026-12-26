@@ -23,10 +23,10 @@ const PROJECTS = [
     when: "Personal project · Jul 2026 – present",
     blurb: "Can a neural network find tiny, predictable wobbles in the stock market? I replicated a deep-learning statistical arbitrage paper to find out, then let it trade (fake) money every day.",
     bullets: [
-      "CNN + Transformer trained on PCA factor residuals of ~500 S&P 500 stocks, optimizing Sharpe ratio directly",
+      "Version one: a CNN + Transformer trained on PCA factor residuals of ~500 S&P 500 stocks, optimizing Sharpe ratio directly",
       "Out-of-sample Sharpe of 2.8 (2002–2026) before costs",
       "Building trading costs into the objective took after-cost Sharpe from −3.8 to 0.75 and cut daily turnover from 110% to 9%",
-      "Runs automatically every day on Alpaca paper trading",
+      "Version one paper traded on Alpaca until I retired it in December 2026. Four newer strategies now paper trade in its place",
     ],
     tags: ["PyTorch", "Transformers", "quant"],
     links: [["GitHub", "https://github.com/awxsomes/AI-Trader"]],
@@ -624,7 +624,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") { e.preventDefault(); openPhoto(photoAt + 1); }
 });
 
-/* buttons on the wip pages that open a project's notes */
+/* buttons on other pages that open a project's notes */
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-open-project]");
   if (b) openProject(b.dataset.openProject);
@@ -906,15 +906,6 @@ document.querySelectorAll("[data-photo-slot]").forEach((slot) => {
 });
 hydrateSkeletons(document);
 
-/* ---------------- wip pages: caution tape everywhere ---------------- */
-/* [top %, angle, which side it unrolls from] */
-const TAPE_RUNS = [[7, -3, 0], [15, 5, 1], [74, -8, 0], [81, 4, 1], [88, -2, 0], [79, 13, 1], [93, -11, 0]];
-document.querySelectorAll(".tapes").forEach((box) => {
-  box.innerHTML = TAPE_RUNS.map(([t, a, side], i) =>
-    `<div class="ctape${side ? " from-right" : ""}" style="--t:${t}%;--a:${a}deg;--d:${(0.08 + i * 0.07).toFixed(2)}s">` +
-    `<span>${"<b>under construction</b>".repeat(14)}</span></div>`).join("");
-});
-
 /* ---------------- lamp: pull the chain for dark mode ---------------- */
 const lamp = $("#lamp");
 const root = document.documentElement;
@@ -978,9 +969,9 @@ lamp.addEventListener("click", (e) => { if (e.detail === 0) toggleTheme(); }); /
 lamp.addEventListener("animationend", () => lamp.classList.remove("swing"));
 
 /* ---------------- routing ---------------- */
-const PAGES = ["projects", "experience", "photography", "trading", "mirror", "connect", "secret"];
+const PAGES = ["projects", "experience", "photography", "mirror", "connect", "secret"];
 const PAGE_NAMES = { mirror: "catmeme mirror" };
-const FIXED_PAGES = ["projects", "photography", "trading"]; /* full-screen, no page scroll */
+const FIXED_PAGES = ["projects", "photography"]; /* full-screen, no page scroll */
 
 function route() {
   const name = location.hash.replace(/^#\/?/, "") || "projects";
