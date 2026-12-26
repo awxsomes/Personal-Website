@@ -23,10 +23,10 @@ const PROJECTS = [
     when: "Personal project · Jul 2026 – present",
     blurb: "Can a neural network find tiny, predictable wobbles in the stock market? I replicated a deep-learning statistical arbitrage paper to find out, then let it trade (fake) money every day.",
     bullets: [
-      "CNN + Transformer trained on PCA factor residuals of ~500 S&P 500 stocks, optimizing Sharpe ratio directly",
+      "Version one: a CNN + Transformer trained on PCA factor residuals of ~500 S&P 500 stocks, optimizing Sharpe ratio directly",
       "Out-of-sample Sharpe of 2.8 (2002–2026) before costs",
       "Building trading costs into the objective took after-cost Sharpe from −3.8 to 0.75 and cut daily turnover from 110% to 9%",
-      "Runs automatically every day on Alpaca paper trading",
+      "Version one paper traded on Alpaca until I retired it in December 2026. Four newer strategies now paper trade in its place",
     ],
     tags: ["PyTorch", "Transformers", "quant"],
     links: [["GitHub", "https://github.com/awxsomes/AI-Trader"]],
